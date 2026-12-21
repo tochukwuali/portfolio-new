@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a payment gateway that charges once, Tochukwu Ali</title>
+<meta name="description" content="How we built a payment gateway that charges exactly once.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<div id="theme" class="t-dark" style="min-height: 100vh"><div class="root" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center">
+
+<div style="width: 100%; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center">
+<header style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="../index.html" style="font-size: 22px; text-decoration: none; min-height: 44px; display: flex; align-items: center">Tochukwu Ali</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<a class="go" href="../index.html" style="font-size: 18px; min-height: 44px; display: inline-flex; align-items: center"><span aria-hidden="true" style="margin-right: 6px">←</span>All writing</a>
+<button class="tt" type="button" data-theme-toggle aria-label="Switch to light theme">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label>Light</span>
+</button>
+</div>
+</header>
+<div class="progress" aria-hidden="true" style="height: 2px; width: 100%; background: var(--text); transform-origin: left"></div>
+</div>
+
+<main style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 96px clamp(16px, 4vw, 48px) 128px">
+<article style="max-width: 68ch; margin: 0 auto">
+<p class="mono rise" style="margin: 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">21 Dec 2026, 7 min read</p>
+<h1 class="rise" style="animation-delay: 80ms; margin: 20px 0 0; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -0.02em; font-weight: 400">Building a payment gateway that charges once</h1>
+<div class="prose rise" style="animation-delay: 160ms; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.6">
+<p>At the heart of every payment is trust. A customer hands over their card details and expects one simple thing in return: to be charged the right amount, exactly once. Everything else in a payment system exists to keep that promise.</p>
+<p>Much like every system that touches money, a lot can go wrong between the click and the confirmation. Networks drop, users tap the pay button twice, banks respond late, and exchange rates move while a customer is still deciding. It is therefore important to design for failure from the very first line of code.</p>
+<p>This article walks through how we built our payment gateway, the real need that started it, every moving part involved and the trade-offs we weighed along the way.</p>
+
+<h2>The problem we were solving</h2>
+<p>We needed to accept card payments from customers outside Nigeria, in US dollars. On the surface, that sounds like dropping a checkout button on a page. In practice, it raised three questions we had to answer before writing any code.</p>
+<ul>
+<li>How do we make sure a customer is never charged twice, even when a request is retried?</li>
+<li>How do we show a price in dollars and still settle correctly when the exchange rate keeps moving?</li>
+<li>How do we take card payments without card details ever touching our servers?</li>
+</ul>
+<p>The gateway is our answer to those three questions.</p>
+
+<h2>The moving parts</h2>
+<h3>The payment lifecycle</h3>
+<p>A card payment is not one event. It is a short story with a few possible endings. We modelled four operations:</p>
+<ul>
+<li>Authorize: the bank holds the money on the customer’s card.</li>
+<li>Capture: we collect the money that was held.</li>
+<li>Void: we release a hold before it is captured.</li>
+<li>Refund: we return money that was already captured.</li>
+</ul>
+<p>Splitting authorize and capture gives us room to confirm an order before any money actually moves.</p>
+
+<h3>The state machine</h3>
+<p>Every payment lives in exactly one state, and only certain moves are allowed. A payment can go from authorized to captured, or from authorized to voided. It can go from captured to refunded. It can never go from voided to captured, no matter what a client sends.</p>
+<pre><code>const transitions = {
+  created:    ['authorized'],
+  authorized: ['captured', 'voided'],
+  captured:   ['refunded'],
+  voided:     [],
+  refunded:   [],
+} as const;</code></pre>
+<p>Writing the rules down as data made them easy to test and impossible to skip. Any request that asks for an illegal move is rejected before it reaches the bank.</p>
+
+<h3>Idempotency keys</h3>
+<p>This is the part that keeps the promise of charging once. Every request that can move money carries an idempotency key, a unique value the client generates for that action. The idea comes from Brandur Leach’s writing on idempotency keys, and it is simple at its core.</p>
+<ul>
+<li>The first time we see a key, we process the request and store the key together with the response.</li>
+<li>If the same key comes in again, we skip the work and return the stored response.</li>
+<li>If the same key arrives with a different request body, we reject it, because that is a client bug and not a retry.</li>
+</ul>
+<p>So when a customer’s network drops halfway and the app tries again, the second request gets the first answer instead of a second charge.</p>
+
+<h3>Retries and error classification</h3>
+<p>Not every failure deserves a retry. Retrying a declined card will not change the bank’s mind, but retrying a timeout might succeed. We sorted errors into two groups before deciding what to do with them.</p>
+<ul>
+<li>Retryable: timeouts, dropped connections and temporary errors from the provider.</li>
+<li>Final: declined cards, invalid details and failed validation.</li>
+</ul>
+<p>Retryable errors are tried again with exponential backoff, waiting a little longer after each attempt so we do not flood a provider that is already struggling. Final errors go straight back to the user with a clear message. Because every retry reuses the same idempotency key, retrying is always safe.</p>
+
+<h3>Validating input at the door</h3>
+<p>Every request is checked with Zod before it touches any business logic. Amounts must be positive and in the smallest currency unit, currencies must be ones we support, and required fields must be present. Catching bad input early means the rest of the code can trust what it receives.</p>
+
+<h3>Keeping the database honest</h3>
+<p>A payment’s state and its record of what happened must never disagree. When a payment moves from one state to the next, we update the payment and write the event in a single PostgreSQL transaction. Either both happen or neither does.</p>
+<p>We also lock the payment row while it changes. Without that, a capture and a void arriving at the same moment could both read “authorized” and both succeed. With the lock, one waits for the other, and the second finds a state it is no longer allowed to leave.</p>
+
+<h3>Locking the exchange rate</h3>
+<p>Our customers pay in dollars, but rates move. If we show one rate when the checkout opens and charge with a different rate a minute later, the customer pays something they did not agree to. So we fetch the rate from Flutterwave’s FX rates endpoint, lock it to the payment and charge with that exact rate.</p>
+
+<h3>The checkout on the frontend</h3>
+<p>On the frontend, a Next.js app opens Flutterwave’s payment modal. Our server generates a unique transaction reference, the <code>tx_ref</code>, for every attempt, so each payment can be traced from the browser to the bank and back.</p>
+<p>Card details are typed into Flutterwave’s modal, not into our own form. That split matters. It keeps card data off our servers and keeps most of the PCI DSS burden with the provider, who is built to carry it.</p>
+
+<h3>Verifying on the server</h3>
+<p>When the modal reports success, we do not take its word for it. The browser is the one place we control least. Our server calls Flutterwave to verify the transaction with its reference, then checks that the amount, the currency and the status match what we expected. Only then do we mark the payment as successful.</p>
+
+<h2>Trade-offs we considered</h2>
+<h3>Authorize and capture, or charge at once</h3>
+<p>Charging immediately is simpler, with fewer states and fewer calls. Splitting authorize and capture adds work, but it lets us cancel cleanly with a void instead of a refund, which is faster for the customer and kinder to the business. We chose the split.</p>
+<h3>How long to keep idempotency keys</h3>
+<p>Keeping every key forever is the safest option, but the table grows without end. Keeping them for too short a time opens the door to duplicate charges from late retries. We kept them long enough to cover any reasonable retry window and no longer.</p>
+<h3>Hosted checkout or our own card form</h3>
+<p>Building our own card form would give us full control of the design. It would also put card data on our servers and pull us deep into PCI compliance. A hosted modal costs us some control over the look, and we accepted that in exchange for a much smaller security surface.</p>
+<h3>How long to hold an exchange rate</h3>
+<p>A long lock is kind to the customer but leaves the business exposed if the rate moves sharply. A short lock protects the business but can frustrate a customer who takes their time. We leaned towards a short window, since a fresh rate is only one request away.</p>
+<h3>Retry or fail fast</h3>
+<p>More retries means more chances to recover from a hiccup, but also a longer wait for the customer and more load on a provider that may already be struggling. Exponential backoff with a small cap gave us a middle ground: a few quick attempts, then an honest error.</p>
+
+<h3>Conclusion</h3>
+<p>A payment gateway is mostly a list of promises: charge once, charge the right amount, never lose track of the money and never hold card details you do not need. Each moving part in this article exists to keep one of those promises.</p>
+<p>If you are building something similar, start with the failures, not the happy path. Write down your states, make every money-moving request idempotent and verify everything on the server. The rest becomes much easier to reason about.</p>
+</div>
+<div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">Payments, TypeScript, PostgreSQL</p>
+<a class="go" href="../index.html" style="font-size: 19px; min-height: 44px; display: inline-flex; align-items: center">Back to the portfolio<span class="arr" aria-hidden="true">→</span></a>
+</div>
+</article>
+</main>
+
+<footer class="mono" style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 32px clamp(16px, 4vw, 48px) 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted)">
+<p style="margin: 0">© 2026 Tochukwu Ali</p>
+<p style="margin: 0">toochukwuali@gmail.com</p>
+</footer>
+</div></div>
+</body>
+</html>

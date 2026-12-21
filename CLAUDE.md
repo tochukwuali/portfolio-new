@@ -1,0 +1,48 @@
+# Portfolio: Tochukwu Ali
+
+Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.js, Node.js, GraphQL, PostgreSQL). Currently a plain static site: no build step, no dependencies.
+
+## Structure
+
+- `index.html`: home page (hero, what I bring, selected work, writing, where I've worked, contact, footer)
+- `articles/`: one HTML page per article
+  - `payment-gateway.html`: "Building a payment gateway that charges once"
+  - `open-source-communities.html`: "Building thriving open source communities via technical writing"
+- `assets/css/styles.css`: theme tokens, components, animations, mobile rules
+- `assets/js/main.js`: theme toggle (remembered in localStorage), payment lifecycle demo, copy-email button, WAT clock
+- `assets/img/`: project screenshots (WebP), shown in greyscale, colour on hover
+- `UNVIBE.md`: design rules this site follows. Read it before changing the design.
+
+## Design rules (short version; see UNVIBE.md)
+
+- Black and white only. Theme tokens live on `.t-dark` and `.t-light` in `styles.css` (`--bg`, `--surface`, `--text`, `--muted`, `--line`, `--line-strong`, `--accent`, `--on-accent`, `--slot`, `--tint`, `--ink-card`). Use the tokens, never raw hex in markup.
+- Fonts: Newsreader (headings and body) and IBM Plex Mono (dates, labels, notes). Two families, weights 400 and 500.
+- Every text/background pair must pass WCAG 2.2 AA. Calculate ratios, don't eyeball them.
+- No gradients, no eyebrow labels, no `·` chips, no thick side borders, no `01/02/03` numbering.
+- Motion: 150–400ms, opacity and transform only, removed under `prefers-reduced-motion`. Scroll reveals use `animation-timeline: view()` inside `@supports`, so unsupported browsers just show the content.
+- Tap targets at least 44×44px. No horizontal scroll at 390px.
+
+## Placeholders still to fill
+
+Search for `[` in the HTML:
+
+- `[YOUR CV LINK]`, `[CASE STUDY LINK]`, `[PROJECT LINK]`, `[REPO LINK]` links
+- VPay and Storefront: `[WHAT YOU BUILT ...]`, `[STACK]`, `[DATES]`
+- `traced`: `[LANGUAGE AND STACK]`
+- Picture boxes with `data-picture-slot`: cover art examples, market-data screen recording
+
+## Known content notes
+
+- Open source article is kept verbatim from the original post, including two typos the author may want to fix: "It is therefore follows" and "Such a good technical should".
+- Payment gateway article: the opening "real need" and some implementation details (amounts in minor units, row locking, idempotency key retention, short FX lock) were drafted and need the author's confirmation.
+
+## Next steps (planned)
+
+1. Move to Astro: one layout for header/footer, pages for home and each article, content collections for projects and writing (Markdown/MDX), React islands for the theme toggle and payment demo, `astro:assets` for images.
+2. Self-host fonts (Fontsource or local files, `font-display: swap`, preload the display face) instead of Google Fonts.
+3. Deploy to Cloudflare Workers (static assets) or Vercel; custom domain is on Namecheap.
+4. Add a designed 404 page, favicon, social share image and RSS for writing.
+
+## Running locally
+
+Any static server works, for example `npx serve .` or the VS Code Live Server extension, then open `index.html`.

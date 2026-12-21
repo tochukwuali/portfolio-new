@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tochukwu Ali, software engineer</title>
+<meta name="description" content="Software engineer working across the stack in TypeScript, React, Next.js, Node.js and PostgreSQL.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div id="theme" class="t-dark" style="min-height: 100vh"><div class="root" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center">
+
+<div class="bar" style="width: 100%; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid transparent; display: flex; justify-content: center">
+<header class="hdr" style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="#top" style="font-size: 22px; text-decoration: none; min-height: 44px; display: flex; align-items: center">Tochukwu Ali</a>
+<div class="hdr-r" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 18px">
+<a href="#work" style="min-height: 44px; display: flex; align-items: center">Work</a>
+<a href="#writing" style="min-height: 44px; display: flex; align-items: center">Writing</a>
+<a href="#experience" style="min-height: 44px; display: flex; align-items: center">Experience</a>
+<a href="#contact" style="min-height: 44px; display: flex; align-items: center">Contact</a>
+</nav>
+<button class="tt" type="button" data-theme-toggle aria-label="Switch to light theme">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label>Light</span>
+</button>
+</div>
+</header>
+</div>
+
+<main id="top" style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 48px)">
+
+<section class="sec hero" style="padding: 112px 0 128px">
+<h1 class="rise" style="margin: 0; font-size: clamp(44px, 6.4vw, 92px); line-height: 1.0; letter-spacing: -0.02em; font-weight: 400; max-width: 17ch">Software engineer. I own features from the schema to the screen.</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 64px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0">
+<p class="rise" style="animation-delay: 80ms; margin: 0; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 52ch">I work across the stack in TypeScript: React and Next.js on the front, Node.js, GraphQL and PostgreSQL behind it, deployed serverless on Vercel. Right now I’m going deeper into <a class="ann" href="#note-a">infrastructure<sup>a</sup></a>.</p>
+<p class="rise" style="animation-delay: 120ms; margin: 20px 0 0; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 52ch">I studied Electronics Engineering at the University of Nigeria and took AltSchool Africa’s backend diploma, so I like knowing what happens under the component.</p>
+<div class="rise" style="animation-delay: 160ms; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-top: 40px">
+<a class="cta" href="mailto:toochukwuali@gmail.com" style="background: var(--accent); color: var(--on-accent); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; padding: 0 28px; min-height: 52px; display: inline-flex; align-items: center; border-radius: 999px">Email me</a>
+<a class="go" href="[YOUR CV LINK]" style="font-size: 19px; min-height: 44px; display: inline-flex; align-items: center">Download my CV<span class="arr" aria-hidden="true">→</span></a>
+</div>
+</div>
+<aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 32px">
+<dl class="rise" style="animation-delay: 200ms; margin: 0; display: flex; gap: 48px">
+<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Projects</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">7</dd></div>
+<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Articles</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">19</dd></div>
+<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Teams</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">6</dd></div>
+</dl>
+<div class="mono" style="font-size: 14px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; gap: 12px">
+<p id="note-a" class="note" style="margin: 0"><span style="color: var(--accent)">a</span>&nbsp; Docker and Kubernetes, working toward the KCNA certification.</p>
+<p style="margin: 0">Open to frontend, full-stack or platform roles.</p>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="how-h" style="border-top: 1px solid var(--line); padding-top: 40px; padding-bottom: 128px">
+<h2 id="how-h" class="reveal" style="margin: 0 0 48px; font-size: 48px; line-height: 1.05; letter-spacing: -0.015em; font-weight: 400; max-width: 22ch">What I bring to a team</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 48px 64px">
+<div class="reveal">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 500">Interfaces that hold up</h3>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 56ch">React, Next.js and TypeScript, with accessibility built in from the first component and performance measured, not guessed: Core Web Vitals, virtualised lists, work moved off the main thread.</p>
+</div>
+<div class="reveal d2">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 500">Services you can trust with money</h3>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 56ch">Node.js, Express, GraphQL and PostgreSQL. Inputs validated with Zod, endpoints that are safe to retry, state machines where an order of events matters, and transactions that keep the database consistent.</p>
+</div>
+<div class="reveal">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 500">Systems thinking</h3>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 56ch">Queues, event-driven design, load balancing and tracing. I learn these by building them, like the tracing collector further down, and I bring that to how I scale and debug real apps.</p>
+</div>
+<div class="reveal d2">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 500">Careful review</h3>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 56ch">Tests in Vitest sitting next to the code they cover, readable pull requests, and nearly a year reviewing AI model output at SuperAnnotate, where I was promoted from trainer to QA reviewer.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h" style="border-top: 1px solid var(--line); padding-top: 40px; padding-bottom: 128px">
+<h2 id="work-h" class="reveal" style="margin: 0 0 48px; font-size: 48px; line-height: 1.05; letter-spacing: -0.015em; font-weight: 400">Selected work</h2>
+
+<article class="proj reveal" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<figure class="media" style="flex: 999 1 560px; min-width: 0; margin: 0">
+<img src="assets/img/lybertine.webp" alt="Lybertine’s Explore page: a purple header, a full-width event video and an event search bar" width="1373" height="850" style="display: block; width: 100%; height: auto; aspect-ratio: 1373 / 850; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); box-sizing: border-box">
+<figcaption style="margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.5; color: var(--muted)">Lybertine’s public Explore page. The Super Admin app sits behind staff sign-in.</figcaption>
+</figure>
+<div style="flex: 1 1 340px; min-width: 0">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 500">Lybertine Super Admin</h3>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">Lybertine sells event tickets in London. On a part-time contract I built their Super Admin app from an empty repo: role-based routing, dashboards with real-time charts, advanced tables and flexible reporting.</p>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">I worked with the backend team on the analytics and user-activity APIs, and took features from requirements to deployment.</p>
+<p style="margin: 24px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--muted)">React and TypeScript, Feb 2025 – Jan 2026.</p>
+<a class="go" href="[CASE STUDY LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Read the case study<span class="arr" aria-hidden="true">→</span></a>
+</div>
+</article>
+
+<article class="proj reveal" style="display: flex; flex-wrap: wrap-reverse; gap: 32px 56px; align-items: center; margin-top: 96px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 500">VPay</h3>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">VPay gives African businesses a business bank account, payments in and out, and instant checks on customer bank transfers, from point-of-sale to online checkout.</p>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">As a frontend engineer there, I [WHAT YOU BUILT AT VPAY].</p>
+<p style="margin: 24px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--muted)">[STACK], [DATES].</p>
+<a class="go" href="https://home.vpay.africa/" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Visit VPay<span class="arr" aria-hidden="true">→</span></a>
+</div>
+<figure class="media" style="flex: 999 1 560px; min-width: 0; margin: 0">
+<img src="assets/img/vpay.webp" alt="VPay’s home page: “Simplifying Payment Processes for Hospitality” beside a photo of a customer paying by phone" width="1373" height="850" style="display: block; width: 100%; height: auto; aspect-ratio: 1373 / 850; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); box-sizing: border-box">
+<figcaption style="margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.5; color: var(--muted)">VPay’s public home page.</figcaption>
+</figure>
+</article>
+
+<article class="proj reveal" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; margin-top: 96px">
+<figure class="media" style="flex: 999 1 560px; min-width: 0; margin: 0">
+<img src="assets/img/storefront.webp" alt="Storefront Africa’s home page: “Get your eCommerce website today, no coding required” beside a product grid with a payment options panel" width="1389" height="868" style="display: block; width: 100%; height: auto; aspect-ratio: 1389 / 868; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); box-sizing: border-box">
+<figcaption style="margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.5; color: var(--muted)">Storefront Africa’s public home page.</figcaption>
+</figure>
+<div style="flex: 1 1 340px; min-width: 0">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 500">Storefront Africa</h3>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">An eCommerce platform that lets African businesses open an online store without writing code: products with variants, staff roles for inventory and dispatch, and checkout by card, bank transfer or USSD.</p>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">I [WHAT YOU BUILT ON STOREFRONT].</p>
+<p style="margin: 24px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--muted)">[STACK], [DATES].</p>
+<a class="go" href="https://storefront.africa/" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Visit Storefront<span class="arr" aria-hidden="true">→</span></a>
+</div>
+</article>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 96px; align-items: flex-start">
+<article class="reveal lift" style="flex: 3 1 520px; min-width: 0; background: var(--surface); border-radius: 12px; padding: clamp(24px, 3vw, 48px); box-sizing: border-box">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 500">Payment gateway</h3>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 60ch">The full authorize, capture, void and refund lifecycle in TypeScript, Express and PostgreSQL. Every request carries an <a class="ann" href="#note-b">idempotency key<sup>b</sup></a>, so a retried call returns the first result instead of charging twice. On the client, a Flutterwave checkout in Next.js locks the FX rate before the card is charged and verifies every payment on the server.</p>
+<div style="margin-top: 32px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px">
+<button class="btn2" type="button" data-run="capture">Run a capture</button>
+<button class="btn2" type="button" data-run="void">Run a void</button>
+</div>
+<div role="img" aria-label="Payment states: created, then authorized; from authorized either captured then refunded, or voided" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span class="st" data-state="created">created</span><span aria-hidden="true" style="color: var(--muted)">→</span>
+<span class="st" data-state="authorized">authorized</span><span aria-hidden="true" style="color: var(--muted)">→</span>
+<span class="st" data-state="captured">captured</span><span aria-hidden="true" style="color: var(--muted)">→</span>
+<span class="st" data-state="refunded">refunded</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding-left: 112px">
+<span aria-hidden="true" style="color: var(--muted)">↳</span>
+<span class="st" data-state="voided" style="border-style: dashed">voided</span>
+</div>
+</div>
+<p data-st-label aria-live="polite" style="margin: 4px 0 0; color: var(--muted); min-height: 1.6em">Pick a path to watch the payment move through its states.</p>
+</div>
+<p id="note-b" class="note" style="margin: 32px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.6; color: var(--muted)"><span style="color: var(--accent)">b</span>&nbsp; Retries use exponential backoff; errors are sorted into retryable and final before anyone sees them.</p>
+<a class="go" href="Article-payment-gateway.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 17px; font-weight: 500">Read how we built it<span class="arr" aria-hidden="true">→</span></a>
+</article>
+<article class="proj reveal d2" style="flex: 2 1 340px; min-width: 0">
+<div class="media" data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: var(--slot); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px">Four generated covers</div>
+<h3 style="margin: 24px 0 0; font-size: 24px; line-height: 1.2; font-weight: 500">Cover art generator</h3>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">Upload an audio file and get a cover made for it, not picked from a template. It runs in the browser with Canvas, mixing procedural shapes with photo backgrounds. Next: let tempo and energy from the Web Audio API steer the picture.</p>
+<a class="go" href="[PROJECT LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Try the generator<span class="arr" aria-hidden="true">→</span></a>
+</article>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 96px; align-items: stretch">
+<article class="dark proj reveal lift" style="flex: 3 1 520px; min-width: 0; background: var(--ink-card); color: #F5F5F5; border: 1px solid var(--line); border-radius: 12px; padding: clamp(24px, 3vw, 48px); box-sizing: border-box">
+<div class="media" data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 9; background: #1A1A1A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #A3A3A3; font-size: 15px">Market data screen recording</div>
+<h3 style="margin: 32px 0 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 500">Live market-data table</h3>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: #A3A3A3; max-width: 60ch">Ten thousand rows of live prices in Next.js. Only the rows on screen exist in the DOM, WebSocket messages are batched into one render per frame, and heavy sorting moves to a Web Worker so typing in the filter never waits.</p>
+<a class="go" href="[CASE STUDY LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">See the performance notes<span class="arr" aria-hidden="true">→</span></a>
+</article>
+<article class="reveal d2" style="flex: 2 1 340px; min-width: 0; padding-top: 8px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace">traced</span>, a tracing collector</h3>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">A distributed tracing collector written from first principles. It assembles spans into traces when they arrive out of order, keeps them in memory, and evicts old data on a rolling time window.</p>
+<p style="margin: 16px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.6; color: var(--muted)">[LANGUAGE AND STACK]</p>
+<a class="go" href="[REPO LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Read the code<span class="arr" aria-hidden="true">→</span></a>
+</article>
+</div>
+</section>
+</main>
+
+<div style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 48px)">
+<section class="sec" id="writing" aria-labelledby="write-h" style="display: flex; flex-wrap: wrap; gap: 32px 64px; padding: 40px 0 128px; border-top: 1px solid var(--line)">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 id="write-h" class="reveal" style="margin: 0; font-size: 48px; line-height: 1.05; letter-spacing: -0.015em; font-weight: 400">Writing</h2>
+<p class="reveal d2" style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 40ch">I write about React, frontend engineering and technical writing on my blog, and wrote 19 technical articles at Glow Digitals.</p>
+</div>
+<ul style="flex: 2 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0">
+<li class="reveal" style="border-top: 1px solid var(--line)">
+<a class="go post" href="articles/payment-gateway.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 24px 12px; margin: 0 -12px; text-decoration: none">
+<span class="mono" style="flex: 0 0 120px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">21 Dec 2026</span>
+<span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 26px; line-height: 1.25">Building a payment gateway that charges once<span class="arr" aria-hidden="true">→</span></span><span style="display: block; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 56ch">The real need behind it, every moving part from idempotency keys to locked exchange rates, and the trade-offs we weighed along the way.</span></span>
+</a>
+</li>
+<li class="reveal" style="border-top: 1px solid var(--line)">
+<a class="go post" href="articles/open-source-communities.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 24px 12px; margin: 0 -12px; text-decoration: none">
+<span class="mono" style="flex: 0 0 120px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">15 Nov 2023</span>
+<span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 26px; line-height: 1.25">Building thriving open source communities via technical writing<span class="arr" aria-hidden="true">→</span></span><span style="display: block; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 56ch">Why open source projects live or die on their docs, and how writers can help: simplify the hard parts, invite feedback, add visuals and follow the project’s own guides.</span></span>
+</a>
+</li>
+
+</ul>
+</section>
+
+<section class="sec" id="experience" aria-labelledby="exp-h" style="padding: 40px 0 128px; border-top: 1px solid var(--line)">
+<h2 id="exp-h" class="reveal" style="margin: 0 0 40px; font-size: 48px; line-height: 1.05; letter-spacing: -0.015em; font-weight: 400">Where I’ve worked</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 16px 48px">
+<li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">Lybertine</li>
+<li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">VPay</li>
+<li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">SuperAnnotate</li>
+<li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">ApexLoaded</li>
+<li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">LordCross</li>
+<li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">Glow Digitals</li>
+
+</ul>
+</section>
+
+<section id="contact" aria-labelledby="contact-h" style="padding: 96px 0 128px; border-top: 1px solid var(--line)">
+<h2 id="contact-h" class="reveal" style="margin: 0; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; max-width: 18ch">Hiring a software engineer? Write to me.</h2>
+<div class="reveal d2" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px">
+<a href="mailto:toochukwuali@gmail.com" style="display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(22px, 2.4vw, 32px); font-family: 'IBM Plex Mono', monospace">toochukwuali@gmail.com</a>
+<button class="btn2" type="button" data-copy="toochukwuali@gmail.com" style="min-width: 128px"><span data-copy-label aria-live="polite">Copy email</span></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 16px; font-size: 17px">
+<a href="https://github.com/tochukwuali" style="min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
+<a href="https://linkedin.com/in/tochukwuali" style="min-height: 44px; display: inline-flex; align-items: center">LinkedIn</a>
+<a href="https://x.com/tochukwuali3" style="min-height: 44px; display: inline-flex; align-items: center">X</a>
+</div>
+</section>
+</div>
+
+<footer style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 48px clamp(16px, 4vw, 48px) 48px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="flex: 2 1 320px; max-width: 46ch">
+<p style="margin: 0; font-size: 20px">Tochukwu Ali</p>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.5; color: var(--muted)">Software engineer working with TypeScript, React, Next.js, Node.js, GraphQL and PostgreSQL.</p>
+</div>
+<nav aria-label="Sections" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 4px; font-size: 20px">Sections</p>
+<a href="#work" style="font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted)">Work</a>
+<a href="#writing" style="font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted)">Writing</a>
+<a href="#experience" style="font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted)">Experience</a>
+</nav>
+<nav aria-label="Elsewhere" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 4px; font-size: 20px">Elsewhere</p>
+<a href="https://github.com/tochukwuali" style="font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted)">GitHub</a>
+<a href="https://linkedin.com/in/tochukwuali" style="font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted)">LinkedIn</a>
+<a href="https://x.com/tochukwuali3" style="font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted)">X</a>
+</nav>
+</div>
+<div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted)">
+<p style="margin: 0">© 2026 Tochukwu Ali</p>
+<p style="margin: 0; font-variant-numeric: tabular-nums"><span data-clock>--:--</span> WAT</p>
+</div>
+</footer>
+</div></div>
+</body>
+</html>
