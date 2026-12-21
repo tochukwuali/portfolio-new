@@ -4,13 +4,15 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
 
 ## Structure
 
-- `index.html`: home page (hero, what I bring, selected work, writing, where I've worked, contact, footer)
-- `articles/`: one HTML page per article
+- `public/`: everything that gets published; nothing outside it is served
+- `public/index.html`: home page (hero, what I bring, selected work, writing, where I've worked, contact, footer)
+- `public/articles/`: one HTML page per article
   - `payment-gateway.html`: "Building a payment gateway that charges once"
   - `open-source-communities.html`: "Building thriving open source communities via technical writing"
-- `assets/css/styles.css`: theme tokens, components, animations, mobile rules
-- `assets/js/main.js`: theme toggle (remembered in localStorage), payment lifecycle demo, copy-email button, WAT clock
-- `assets/img/`: project screenshots (WebP), shown in greyscale, colour on hover
+- `public/assets/css/styles.css`: theme tokens, components, animations, mobile rules
+- `public/assets/js/main.js`: theme toggle (remembered in localStorage), payment lifecycle demo, copy-email button, WAT clock
+- `public/assets/img/`: project screenshots (WebP), shown in greyscale, colour on hover
+- `wrangler.jsonc`: Cloudflare Workers static assets config, publishes `public/`
 - `UNVIBE.md`: design rules this site follows. Read it before changing the design.
 
 ## Design rules (short version; see UNVIBE.md)
@@ -40,9 +42,9 @@ Search for `[` in the HTML:
 
 1. Move to Astro: one layout for header/footer, pages for home and each article, content collections for projects and writing (Markdown/MDX), React islands for the theme toggle and payment demo, `astro:assets` for images.
 2. Self-host fonts (Fontsource or local files, `font-display: swap`, preload the display face) instead of Google Fonts.
-3. Deploy to Cloudflare Workers (static assets) or Vercel; custom domain is on Namecheap.
+3. Deploy to Cloudflare Workers (static assets) from GitHub; custom domain is on Cloudflare.
 4. Add a designed 404 page, favicon, social share image and RSS for writing.
 
 ## Running locally
 
-Any static server works, for example `npx serve .` or the VS Code Live Server extension, then open `index.html`.
+Any static server works, for example `python3 -m http.server 3000 -d public` or the VS Code Live Server extension, then open `index.html`.
