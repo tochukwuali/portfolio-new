@@ -28,7 +28,7 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
 
 Search for `[` in the HTML:
 
-- `[YOUR CV LINK]`, `[CASE STUDY LINK]`, `[PROJECT LINK]`, `[REPO LINK]` links
+- `[CASE STUDY LINK]`, `[PROJECT LINK]`, `[REPO LINK]` links
 - `traced`: `[LANGUAGE AND STACK]`
 - Picture boxes with `data-picture-slot`: cover art examples, market-data screen recording
 
