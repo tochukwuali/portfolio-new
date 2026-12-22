@@ -10,7 +10,7 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
   - `payment-gateway.html`: "Building a payment gateway that charges once"
   - `open-source-communities.html`: "Building thriving open source communities via technical writing"
 - `public/assets/css/styles.css`: theme tokens, components, animations, mobile rules
-- `public/assets/js/main.js`: theme toggle (remembered in localStorage), payment lifecycle demo, copy-email button, WAT clock
+- `public/assets/js/main.js`: theme toggle (remembered in localStorage), mobile menu (below 768px; its markup is repeated in all three pages), payment lifecycle demo, copy-email button, WAT clock
 - `public/assets/img/`: project screenshots (WebP), shown in greyscale, colour on hover
 - `wrangler.jsonc`: Cloudflare Workers static assets config, publishes `public/`
 - `UNVIBE.md`: design rules this site follows. Read it before changing the design.
@@ -20,7 +20,7 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
 - Black and white only. Theme tokens live on `.t-dark` and `.t-light` in `styles.css` (`--bg`, `--surface`, `--text`, `--muted`, `--line`, `--line-strong`, `--accent`, `--on-accent`, `--slot`, `--tint`, `--ink-card`). Use the tokens, never raw hex in markup.
 - Fonts: Newsreader (headings and body) and IBM Plex Mono (dates, labels, notes). Two families, weights 400 and 500.
 - Every text/background pair must pass WCAG 2.2 AA. Calculate ratios, don't eyeball them.
-- No gradients, no eyebrow labels, no `·` chips, no thick side borders, no `01/02/03` numbering.
+- No gradients, no eyebrow labels, no `·` chips, no thick side borders, no `01/02/03` numbering. Exception: the mobile menu, which is modelled on sheddy.xyz at the author's request (numbers, small uppercase labels, 520–620ms wipe).
 - Motion: 150–400ms, opacity and transform only, removed under `prefers-reduced-motion`. Scroll reveals use `animation-timeline: view()` inside `@supports`, so unsupported browsers just show the content.
 - Tap targets at least 44×44px. No horizontal scroll at 390px.
 
@@ -29,7 +29,6 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
 Search for `[` in the HTML:
 
 - `[YOUR CV LINK]`, `[CASE STUDY LINK]`, `[PROJECT LINK]`, `[REPO LINK]` links
-- VPay and Storefront: `[WHAT YOU BUILT ...]`, `[STACK]`, `[DATES]`
 - `traced`: `[LANGUAGE AND STACK]`
 - Picture boxes with `data-picture-slot`: cover art examples, market-data screen recording
 

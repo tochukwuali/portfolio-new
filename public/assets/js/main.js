@@ -1,27 +1,75 @@
-// Theme toggle, payment lifecycle demo, copy email and WAT clock.
+// Theme toggle, mobile menu, payment lifecycle demo, copy email and WAT clock.
 (() => {
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Theme: dark by default, remembered per browser.
   const root = document.getElementById('theme');
-  const toggle = document.querySelector('[data-theme-toggle]');
+  const toggles = document.querySelectorAll('[data-theme-toggle]');
   const label = document.querySelector('[data-theme-label]');
   const applyTheme = (light) => {
     if (!root) return;
     root.classList.toggle('t-light', light);
     root.classList.toggle('t-dark', !light);
     if (label) label.textContent = light ? 'Dark' : 'Light';
-    if (toggle) toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    toggles.forEach((t) => t.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'));
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#FFFFFF' : '#0A0A0A');
   };
   let light = false;
   try { light = localStorage.getItem('theme') === 'light'; } catch (e) {}
   applyTheme(light);
-  toggle?.addEventListener('click', () => {
+  toggles.forEach((t) => t.addEventListener('click', () => {
     light = !light;
     applyTheme(light);
     try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
-  });
+  }));
+
+  // Mobile menu: a modal dialog that wipes down, then closes once the wipe back up ends.
+  const menu = document.querySelector('[data-menu]');
+  const menuBtn = document.querySelector('[data-menu-open]');
+  if (menu && menuBtn) {
+    let closing = false;
+    let fallback;
+    const finish = () => {
+      closing = false;
+      clearTimeout(fallback);
+      if (menu.open) menu.close();
+    };
+    const finishAndRefocus = () => { finish(); menuBtn.focus({ preventScroll: true }); };
+    const hide = (instant) => {
+      if (!menu.open) return;
+      menu.classList.remove('is-open');
+      document.documentElement.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      if (instant) return finish();
+      if (reduced()) return finishAndRefocus();
+      if (closing) return;
+      closing = true;
+      fallback = setTimeout(finishAndRefocus, 900);
+    };
+    menuBtn.addEventListener('click', () => {
+      closing = false;
+      clearTimeout(fallback);
+      if (!menu.open) menu.showModal();
+      document.documentElement.classList.add('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+    });
+    menu.querySelector('[data-menu-close]').addEventListener('click', () => hide());
+    menu.addEventListener('cancel', (e) => { e.preventDefault(); hide(); });
+    // The browser can close the dialog itself (a second Escape), so always reset.
+    menu.addEventListener('close', () => {
+      closing = false;
+      clearTimeout(fallback);
+      menu.classList.remove('is-open');
+      document.documentElement.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+    menu.addEventListener('transitionend', (e) => {
+      if (closing && e.target === menu && e.propertyName === 'clip-path') finishAndRefocus();
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => hide(true)));
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) hide(true); });
+  }
 
   // Payment lifecycle demo.
   const paths = {
@@ -66,11 +114,11 @@
   });
 
   // Local time in Lagos (WAT).
-  const clock = document.querySelector('[data-clock]');
+  const clocks = document.querySelectorAll('[data-clock]');
   const tick = () => {
-    if (!clock) return;
     try {
-      clock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
+      const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
+      clocks.forEach((c) => { c.textContent = time; });
     } catch (e) {}
   };
   tick();

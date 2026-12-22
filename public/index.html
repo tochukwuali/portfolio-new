@@ -28,9 +28,56 @@
 <button class="tt" type="button" data-theme-toggle aria-label="Switch to light theme">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label>Light</span>
 </button>
+<button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span></span></button>
 </div>
 </header>
 </div>
+
+<dialog id="site-menu" class="menu" data-menu aria-label="Site navigation">
+<div class="menu-surface">
+<div class="menu-head">
+<a class="menu-name" href="#top">Tochukwu Ali</a>
+<button class="menu-close" type="button" data-menu-close aria-label="Close navigation" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+</div>
+<div class="menu-grid">
+<nav class="menu-primary" aria-label="Primary">
+<p class="menu-label mono">Index</p>
+<ol>
+<li><a href="#top" aria-current="page"><span class="menu-num mono" aria-hidden="true">00</span><span>Home</span></a></li>
+<li><a href="#work"><span class="menu-num mono" aria-hidden="true">01</span><span>Work</span></a></li>
+<li><a href="#writing"><span class="menu-num mono" aria-hidden="true">02</span><span>Writing</span></a></li>
+<li><a href="#experience"><span class="menu-num mono" aria-hidden="true">03</span><span>Experience</span></a></li>
+<li><a href="#contact"><span class="menu-num mono" aria-hidden="true">04</span><span>Contact</span></a></li>
+</ol>
+</nav>
+<div class="menu-utility">
+<nav aria-label="Articles">
+<p class="menu-label mono">Articles</p>
+<ul>
+<li><a href="articles/payment-gateway.html">Payment gateway</a></li>
+<li><a href="articles/open-source-communities.html">Open source</a></li>
+</ul>
+</nav>
+<nav aria-label="Social links">
+<p class="menu-label mono">Elsewhere</p>
+<ul>
+<li><a href="https://github.com/tochukwuali">GitHub</a></li>
+<li><a href="https://linkedin.com/in/tochukwuali">LinkedIn</a></li>
+<li><a href="https://x.com/tochukwuali3">X</a></li>
+</ul>
+</nav>
+</div>
+<div class="menu-identity">
+<p class="menu-label mono">Software engineer</p>
+<p class="menu-line">Building for the future, one idea at a time.</p>
+</div>
+</div>
+<div class="menu-foot mono">
+<p><span data-clock>--:--</span> WAT</p>
+<div class="menu-theme"><span aria-hidden="true">Colour</span><button type="button" data-theme-toggle aria-label="Switch to light theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button></div>
+</div>
+</div>
+</dialog>
 
 <main id="top" style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 48px)">
 
