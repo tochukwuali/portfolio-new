@@ -54,6 +54,8 @@
 <nav aria-label="Articles">
 <p class="menu-label mono">Articles</p>
 <ul>
+<li><a href="articles/tracing-collector.html">Tracing collector</a></li>
+<li><a href="articles/cover-art-generator.html">Cover art generator</a></li>
 <li><a href="articles/payment-gateway.html">Payment gateway</a></li>
 <li><a href="articles/open-source-communities.html">Open source</a></li>
 </ul>
@@ -86,22 +88,10 @@
 <div style="display: flex; flex-wrap: wrap; gap: 48px 64px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); align-items: flex-start">
 <div style="flex: 999 1 520px; min-width: 0">
 <p class="rise" style="animation-delay: 80ms; margin: 0; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 52ch">I work across the stack in TypeScript: React and Next.js on the front, Node.js, GraphQL and PostgreSQL behind it, deployed serverless on Vercel. Right now I’m going deeper into <a class="ann" href="#note-a">DevOps and Kubernetes<sup>a</sup></a>.</p>
-<p class="rise" style="animation-delay: 120ms; margin: 20px 0 0; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 52ch">I studied Electronics Engineering at the University of Nigeria and took AltSchool Africa’s backend diploma, so I like knowing what happens under the component.</p>
 <div class="rise" style="animation-delay: 160ms; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-top: 40px">
 <a class="cta" href="mailto:toochukwuali@gmail.com" style="background: var(--accent); color: var(--on-accent); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; padding: 0 28px; min-height: 52px; display: inline-flex; align-items: center; border-radius: 999px">Email me</a>
 </div>
 </div>
-<aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 32px">
-<dl class="rise" style="animation-delay: 200ms; margin: 0; display: flex; gap: 48px">
-<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Projects</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">7</dd></div>
-<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Articles</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">19</dd></div>
-<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Teams</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">6</dd></div>
-</dl>
-<div class="mono" style="font-size: 14px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; gap: 12px">
-<p id="note-a" class="note" style="margin: 0"><span style="color: var(--accent)">a</span>&nbsp; <a href="https://www.credly.com/badges/daa30522-aa39-41bc-8d78-18b6b8529bee/public_url" style="display: inline-block; padding: 12px 0; margin: -12px 0">KCNA certified</a>: Kubernetes and Cloud Native Associate, issued by The Linux Foundation.</p>
-<p style="margin: 0">Open to frontend, full-stack or platform roles.</p>
-</div>
-</aside>
 </div>
 </section>
 
@@ -140,7 +130,7 @@
 <p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">A ticketing and community platform for alternative events, from club nights and cabaret to queer and wellbeing gatherings. Organisers sell tickets, run memberships and get paid; guests find events and keep their tickets in one place.</p>
 <p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">On a part-time contract I built their internal app from an empty repo: role-based routing, dashboards with real-time charts, advanced tables and flexible reporting. I also worked with the backend team on the analytics and user-activity APIs.</p>
 <p style="margin: 24px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--muted)">React and TypeScript.</p>
-<a class="go" href="[CASE STUDY LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Read the case study<span class="arr" aria-hidden="true">→</span></a>
+<a class="go" href="https://lybertine.com/" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Visit Lybertine<span class="arr" aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -197,27 +187,23 @@
 <a class="go" href="articles/payment-gateway.html" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 17px; font-weight: 500">Read how we built it<span class="arr" aria-hidden="true">→</span></a>
 </article>
 <article class="proj reveal d2" style="flex: 2 1 340px; min-width: 0">
-<div class="media" data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: var(--slot); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px">Four generated covers</div>
+<figure style="margin: 0">
+<div class="media"><img src="assets/img/cover-art.svg" alt="Four abstract black and white covers: a waveform ring, stacked ridgelines, a halftone sphere and a grid of arcs" width="1200" height="1200" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 12px"></div>
+<figcaption style="margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.5; color: var(--muted)">Illustration of the style, not output from the app.</figcaption>
+</figure>
 <h3 style="margin: 24px 0 0; font-size: 24px; line-height: 1.2; font-weight: 500">Cover art generator</h3>
 <p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">Upload an audio file and get a cover made for it, not picked from a template. It runs in the browser with Canvas, mixing procedural shapes with photo backgrounds. Next: let tempo and energy from the Web Audio API steer the picture.</p>
-<a class="go" href="[PROJECT LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Try the generator<span class="arr" aria-hidden="true">→</span></a>
+<a class="go" href="articles/cover-art-generator.html" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Read the case study<span class="arr" aria-hidden="true">→</span></a>
 </article>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 96px; align-items: stretch">
-<article class="dark proj reveal lift" style="flex: 3 1 520px; min-width: 0; background: var(--ink-card); color: #F5F5F5; border: 1px solid var(--line); border-radius: 12px; padding: clamp(24px, 3vw, 48px); box-sizing: border-box">
-<div class="media" data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 9; background: #1A1A1A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #A3A3A3; font-size: 15px">Market data screen recording</div>
-<h3 style="margin: 32px 0 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 500">Live market-data table</h3>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: #A3A3A3; max-width: 60ch">Ten thousand rows of live prices in Next.js. Only the rows on screen exist in the DOM, WebSocket messages are batched into one render per frame, and heavy sorting moves to a Web Worker so typing in the filter never waits.</p>
-<a class="go" href="[CASE STUDY LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">See the performance notes<span class="arr" aria-hidden="true">→</span></a>
-</article>
-<article class="reveal d2" style="flex: 2 1 340px; min-width: 0; padding-top: 8px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace">traced</span>, a tracing collector</h3>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted)">A distributed tracing collector written from first principles. It assembles spans into traces when they arrive out of order, keeps them in memory, and evicts old data on a rolling time window.</p>
-<p style="margin: 16px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.6; color: var(--muted)">[LANGUAGE AND STACK]</p>
-<a class="go" href="[REPO LINK]" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Read the code<span class="arr" aria-hidden="true">→</span></a>
-</article>
+<article class="reveal" style="display: flex; flex-wrap: wrap; gap: 16px 64px; margin-top: 96px">
+<h3 style="flex: 1 1 300px; min-width: 0; margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace">traced</span>, a tracing collector</h3>
+<div style="flex: 2 1 520px; min-width: 0">
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 60ch">A distributed tracing collector written from first principles. It assembles spans into traces when they arrive out of order, keeps them in memory, and evicts old data on a rolling time window.</p>
+<a class="go" href="articles/tracing-collector.html" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 17px; font-weight: 500">Read how it works<span class="arr" aria-hidden="true">→</span></a>
 </div>
+</article>
 </section>
 </main>
 
@@ -228,6 +214,18 @@
 <p class="reveal d2" style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 40ch">I write about React, frontend engineering and technical writing on my blog, and wrote 19 technical articles at Glow Digitals.</p>
 </div>
 <ul style="flex: 2 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0">
+<li class="reveal" style="border-top: 1px solid var(--line)">
+<a class="go post" href="articles/tracing-collector.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 24px 12px; margin: 0 -12px; text-decoration: none">
+<span class="mono" style="flex: 0 0 120px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">22 Dec 2026</span>
+<span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 26px; line-height: 1.25">Building a tracing collector that expects spans out of order<span class="arr" aria-hidden="true">→</span></span><span style="display: block; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 56ch">Putting requests back together when the pieces arrive late, all at once and in the wrong order, and what breaks first as the load grows.</span></span>
+</a>
+</li>
+<li class="reveal" style="border-top: 1px solid var(--line)">
+<a class="go post" href="articles/cover-art-generator.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 24px 12px; margin: 0 -12px; text-decoration: none">
+<span class="mono" style="flex: 0 0 120px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">22 Dec 2026</span>
+<span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 26px; line-height: 1.25">A cover for every song, without a template<span class="arr" aria-hidden="true">→</span></span><span style="display: block; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 56ch">A design case study on the cover art generator: the motivation, the direction, and what I gave up to keep it simple.</span></span>
+</a>
+</li>
 <li class="reveal" style="border-top: 1px solid var(--line)">
 <a class="go post" href="articles/payment-gateway.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 24px 12px; margin: 0 -12px; text-decoration: none">
 <span class="mono" style="flex: 0 0 120px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">21 Dec 2026</span>
@@ -255,6 +253,18 @@
 <li class="reveal co" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2">Glow Digitals</li>
 
 </ul>
+</section>
+
+<section class="sec" id="about" aria-labelledby="about-h" style="display: flex; flex-wrap: wrap; gap: 32px 64px; padding: 40px 0 128px; border-top: 1px solid var(--line)">
+<h2 id="about-h" class="reveal" style="flex: 1 1 300px; min-width: 0; margin: 0; font-size: 48px; line-height: 1.05; letter-spacing: -0.015em; font-weight: 400">About</h2>
+<p class="reveal d2" style="flex: 2 1 520px; min-width: 0; margin: 0; font-size: 22px; line-height: 1.5; color: var(--muted)"><span style="display: block; max-width: 52ch">I studied Electronics Engineering at the University of Nigeria and took AltSchool Africa’s backend diploma, so I like knowing what happens under the component.</span></p>
+<dl class="reveal" style="flex: 1 1 100%; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Projects</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">7</dd></div>
+<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Articles</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">19</dd></div>
+<div><dt class="mono" style="font-size: 13px; color: var(--muted)">Teams</dt><dd style="margin: 4px 0 0; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums">6</dd></div>
+<div id="note-a" class="note" style="flex: 0 1 260px; scroll-margin-top: 120px"><dt class="mono" style="font-size: 13px; color: var(--muted)"><span style="color: var(--accent)">a</span>&nbsp; Certification</dt><dd style="margin: 4px 0 0"><a href="https://www.credly.com/badges/daa30522-aa39-41bc-8d78-18b6b8529bee/public_url" aria-label="KCNA certified, view the badge on Credly" style="font-size: 48px; line-height: 1; text-underline-offset: 6px">KCNA</a><span style="display: block; margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--muted)">Kubernetes and Cloud Native Associate, issued by The Linux Foundation</span></dd></div>
+<div style="flex: 0 1 260px"><dt class="mono" style="font-size: 13px; color: var(--muted)">Open to</dt><dd style="margin: 8px 0 0; font-size: 26px; line-height: 1.2">Design, and building across the stack</dd></div>
+</dl>
 </section>
 
 <section id="contact" aria-labelledby="contact-h" style="padding: 96px 0 128px; border-top: 1px solid var(--line)">

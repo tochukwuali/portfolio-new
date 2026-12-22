@@ -5,12 +5,14 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
 ## Structure
 
 - `public/`: everything that gets published; nothing outside it is served
-- `public/index.html`: home page (hero, what I bring, selected work, writing, where I've worked, contact, footer)
+- `public/index.html`: home page (hero, what I bring, selected work, writing, where I've worked, about with key numbers and KCNA, contact, footer)
 - `public/articles/`: one HTML page per article
   - `payment-gateway.html`: "Building a payment gateway that charges once"
+  - `cover-art-generator.html`: "A cover for every song, without a template" (case study)
+  - `tracing-collector.html`: "Building a tracing collector that expects spans out of order"
   - `open-source-communities.html`: "Building thriving open source communities via technical writing"
 - `public/assets/css/styles.css`: theme tokens, components, animations, mobile rules
-- `public/assets/js/main.js`: theme toggle (remembered in localStorage), mobile menu (below 768px; its markup is repeated in all three pages), payment lifecycle demo, copy-email button, WAT clock
+- `public/assets/js/main.js`: theme toggle (remembered in localStorage), mobile menu (below 768px; its markup is repeated in every page), payment lifecycle demo, copy-email button, WAT clock
 - `public/assets/img/`: project screenshots (WebP), shown in greyscale, colour on hover
 - `wrangler.jsonc`: Cloudflare Workers static assets config, publishes `public/`
 - `UNVIBE.md`: design rules this site follows. Read it before changing the design.
@@ -28,14 +30,14 @@ Personal portfolio for Tochukwu Ali, software engineer (TypeScript, React, Next.
 
 Search for `[` in the HTML:
 
-- `[CASE STUDY LINK]`, `[PROJECT LINK]`, `[REPO LINK]` links
-- `traced`: `[LANGUAGE AND STACK]`
-- Picture boxes with `data-picture-slot`: cover art examples, market-data screen recording
+- None left in the HTML
+- `cover-art.svg` is an illustration; replace with real covers from the app when available
 
 ## Known content notes
 
 - Open source article is kept verbatim from the original post, including two typos the author may want to fix: "It is therefore follows" and "Such a good technical should".
 - Payment gateway article: the opening "real need" and some implementation details (amounts in minor units, row locking, idempotency key retention, short FX lock) were drafted and need the author's confirmation.
+- Cover art case study and tracing collector article: drafted by Claude from the project descriptions and the public `traced` brief, without seeing the code. Motivation, design decisions and trade-offs need the author's confirmation.
 
 ## Next steps (planned)
 

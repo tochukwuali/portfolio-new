@@ -30,7 +30,6 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .bar{animation:bar linear both;animation-timeline:scroll();animation-range:0 120px}@keyframes bar{to{border-bottom-color:var(--line)}}}
 .rise{animation:rise 400ms cubic-bezier(.2,.7,.2,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .ann sup{font-size:0.6em;color:var(--accent);margin-left:2px}
-.dark a{color:#F5F5F5}.dark a:hover{color:#FFFFFF}
 @media (max-width: 640px){
 .hdr{gap:4px 16px!important;padding-top:8px!important;padding-bottom:8px!important}.hdr-r{display:contents!important}.hdr .tt{order:2;margin-left:auto}.hdr .nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:20px!important;font-size:17px!important}
 .sec{padding-bottom:80px!important}.sec.hero{padding-top:48px!important}.sec h2{font-size:36px!important}

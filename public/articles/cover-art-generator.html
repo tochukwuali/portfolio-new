@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A cover for every song, without a template, Tochukwu Ali</title>
+<meta name="description" content="A product design case study: the motivation, direction, choices and trade-offs behind a cover art generator that runs in the browser.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<div id="theme" class="t-dark" style="min-height: 100vh"><div class="root" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center">
+
+<div style="width: 100%; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center">
+<header class="hdr" style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="../index.html" style="font-size: 22px; text-decoration: none; min-height: 44px; display: flex; align-items: center">Tochukwu Ali</a>
+<div class="hdr-r" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<a class="go back" href="../index.html#writing" style="font-size: 18px; min-height: 44px; display: inline-flex; align-items: center"><span aria-hidden="true" style="margin-right: 6px">←</span>All writing</a>
+<button class="tt" type="button" data-theme-toggle aria-label="Switch to light theme">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label>Light</span>
+</button>
+<button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span></span></button>
+</div>
+</header>
+<div class="progress" aria-hidden="true" style="height: 2px; width: 100%; background: var(--text); transform-origin: left"></div>
+</div>
+
+<dialog id="site-menu" class="menu" data-menu aria-label="Site navigation">
+<div class="menu-surface">
+<div class="menu-head">
+<a class="menu-name" href="../index.html#top">Tochukwu Ali</a>
+<button class="menu-close" type="button" data-menu-close aria-label="Close navigation" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+</div>
+<div class="menu-grid">
+<nav class="menu-primary" aria-label="Primary">
+<p class="menu-label mono">Index</p>
+<ol>
+<li><a href="../index.html#top"><span class="menu-num mono" aria-hidden="true">00</span><span>Home</span></a></li>
+<li><a href="../index.html#work"><span class="menu-num mono" aria-hidden="true">01</span><span>Work</span></a></li>
+<li><a href="../index.html#writing" aria-current="true"><span class="menu-num mono" aria-hidden="true">02</span><span>Writing</span></a></li>
+<li><a href="../index.html#experience"><span class="menu-num mono" aria-hidden="true">03</span><span>Experience</span></a></li>
+<li><a href="../index.html#contact"><span class="menu-num mono" aria-hidden="true">04</span><span>Contact</span></a></li>
+</ol>
+</nav>
+<div class="menu-utility">
+<nav aria-label="Articles">
+<p class="menu-label mono">Articles</p>
+<ul>
+<li><a href="tracing-collector.html">Tracing collector</a></li>
+<li><a href="cover-art-generator.html">Cover art generator</a></li>
+<li><a href="payment-gateway.html">Payment gateway</a></li>
+<li><a href="open-source-communities.html">Open source</a></li>
+</ul>
+</nav>
+<nav aria-label="Social links">
+<p class="menu-label mono">Elsewhere</p>
+<ul>
+<li><a href="https://github.com/tochukwuali">GitHub</a></li>
+<li><a href="https://linkedin.com/in/tochukwuali">LinkedIn</a></li>
+<li><a href="https://x.com/tochukwuali3">X</a></li>
+</ul>
+</nav>
+</div>
+<div class="menu-identity">
+<p class="menu-label mono">Software engineer</p>
+<p class="menu-line">Building for the future, one idea at a time.</p>
+</div>
+</div>
+<div class="menu-foot mono">
+<p><span data-clock>--:--</span> WAT</p>
+<div class="menu-theme"><span aria-hidden="true">Colour</span><button type="button" data-theme-toggle aria-label="Switch to light theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button></div>
+</div>
+</div>
+</dialog>
+
+<main style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 96px clamp(16px, 4vw, 48px) 128px">
+<article style="max-width: 68ch; margin: 0 auto">
+<p class="mono rise" style="margin: 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums">22 Dec 2026, case study, 4 min read</p>
+<h1 class="rise" style="animation-delay: 80ms; margin: 20px 0 0; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -0.02em; font-weight: 400">A cover for every song, without a template</h1>
+<div class="prose rise" style="animation-delay: 160ms; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.6">
+<p>A song needs a cover before anyone can hear it. Streaming services ask for square artwork, and that small square is often the first thing a listener meets. For a musician working alone, it is also a job in a completely different craft.</p>
+<p>The cover art generator is my answer to that gap. You upload an audio file and it makes a cover, in the browser, that was not picked from a gallery. This case study covers why it exists, the direction I took, and what I gave up along the way.</p>
+
+<figure style="margin: 48px 0"><div class="media"><img src="../assets/img/cover-art.svg" alt="Four abstract black and white covers: a waveform ring, stacked ridgelines, a halftone sphere and a grid of arcs" width="1200" height="1200" style="display: block; width: 100%; height: auto; border-radius: 12px"></div>
+<figcaption class="mono" style="margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted)">Illustration of the visual direction, not output from the app.</figcaption></figure>
+
+<h2>The motivation</h2>
+<p>Someone who has just finished a track has three usual ways to get a cover. Each one asks for something they may not have.</p>
+<ul>
+<li>Hire a designer: the best result, but it takes money and time.</li>
+<li>Use a design tool: flexible, but it opens on a blank canvas and expects you to know what to do with it.</li>
+<li>Pick a template: quick, but the same layout is available to everyone else.</li>
+</ul>
+<p>The opening is between the last two: as quick as a template, without the feeling that the cover belongs to somebody else. So the question I worked from was this: how little can we ask of a musician and still hand back something that feels like theirs?</p>
+
+<h2>The direction</h2>
+<p>Three principles came out of that question, and they settled most of the arguments later.</p>
+<h3>Start from the song</h3>
+<p>Design tools open with a canvas size or a wall of thumbnails. This one opens with an audio file, because that is the one thing the musician already has and cares about. It sets the expectation that the picture is being made for this track.</p>
+<h3>Show a result before asking questions</h3>
+<p>People who do not design for a living find it hard to describe what they want and easy to react to what they see. A finished cover comes first. Opinions come after.</p>
+<h3>Make it, do not match it</h3>
+<p>The cover is drawn when you ask for it. There is no library of finished designs behind the curtain, which is the whole promise of the product.</p>
+
+<h2>The choices and trade-offs</h2>
+<h3>Procedural drawing or an image model</h3>
+<p>An image model can paint almost anything. It also brings a cost for each picture, a wait, and results that are hard to steer or repeat. Procedural drawing works from rules: shapes, spacing, repetition and chance within limits. The range is narrower, but it is fast, and every rule is one I can see and adjust. I chose the narrower range because a consistent, abstract look suits a small square better than a detailed scene does.</p>
+<h3>Shapes alone or shapes with photographs</h3>
+<p>Pure geometry stays crisp, but a set of covers made only from shapes can start to feel like one family. Photo backgrounds add mood and texture that rules struggle to produce. The price is control: a busy photo can swallow the shapes on top of it, so contrast has to be managed for each combination. I kept both, because variety matters more here than a perfectly uniform style.</p>
+<h3>In the browser or on a server</h3>
+<p>Drawing with Canvas on the musician’s own device means there is no render queue and no server to pay for as more people use it. It also suits the material, since an unreleased song is something people are careful with. The trade-off is that the work depends on the device in front of you, and an older phone has less to give than a laptop.</p>
+<h3>One button or a full editor</h3>
+<p>Every control added is another decision handed to someone who came here to avoid them. A full editor would also put the product up against mature design tools on their own ground. Keeping it small means some people will want a change they cannot make. I would rather lose that request than lose the person who needed it to be simple.</p>
+
+<h2>What is not solved yet</h2>
+<p>The honest gap is between the promise and the picture. Uploading a song makes the cover feel personal, but the sound does not steer the drawing yet. Until it does, the link between the two is more suggestion than fact.</p>
+<p>That is why the next step is the Web Audio API. Tempo could set the rhythm of the repetition, and energy could set density and contrast, so a quiet song and a loud one arrive at visibly different places. The design risk is being too literal: a picture that simply charts the audio is a visualiser, not a cover. The sound should influence the composition without becoming a graph of itself.</p>
+
+<h2>How I would judge it</h2>
+<p>The next version should be tested with musicians, and these are the questions I would take to them.</p>
+<ul>
+<li>Do they keep one of the first few covers, or keep pressing the button and leave?</li>
+<li>Can they still recognise the cover at the size it appears in a playlist?</li>
+<li>Shown covers for two of their own songs, can they tell which belongs to which?</li>
+</ul>
+<p>The last one matters most. If they can answer it, the product has kept its promise.</p>
+
+<h3>Conclusion</h3>
+<p>Most of the design work here was deciding what to leave out: the gallery, the blank canvas, the panel of settings. What remains is a short path from a finished song to a cover, and a clear next step to make that path mean more.</p>
+</div>
+<div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">Product design, Canvas, Web Audio</p>
+<a class="go" href="../index.html" style="font-size: 19px; min-height: 44px; display: inline-flex; align-items: center">Back to the portfolio<span class="arr" aria-hidden="true">→</span></a>
+</div>
+</article>
+</main>
+
+<footer class="mono" style="width: 100%; max-width: 1240px; box-sizing: border-box; padding: 32px clamp(16px, 4vw, 48px) 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted)">
+<p style="margin: 0">© 2026 Tochukwu Ali</p>
+<p style="margin: 0">toochukwuali@gmail.com</p>
+</footer>
+</div></div>
+</body>
+</html>
